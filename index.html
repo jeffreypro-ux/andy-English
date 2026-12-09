@@ -242,7 +242,8 @@ function openCoursePractice(index){
 const x=journey[index],l=journeyLessons[index];activeCoursePractice={index,title:x.title,focus:x.focus,words:x.words,cue:x.cue};
 $('coursePracticeTitle').textContent=x.title;$('coursePracticeDate').textContent='LESSON '+String(index+1).padStart(2,'0')+' / '+l.date;
 $('coursePracticeCue').textContent=x.cue;$('coursePracticeWords').textContent=x.words.join(' · ');$('coursePracticeInput').value='';
-$('coursePracticeModal').classList.remove('hidden');$('coursePracticeGuide').focus();
+// 简化：不做任何前置弹窗，直接进入本课引导训练（AI 用本课词块带着说）
+startSelectedCourse(false);
 }
 function closeCoursePractice(){$('coursePracticeModal').classList.add('hidden')}
 $('coursePracticeClose').onclick=closeCoursePractice;
